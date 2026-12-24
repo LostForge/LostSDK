@@ -1,0 +1,46 @@
+name: LostSDK
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  unix:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --workspace --locked
+
+  native:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          . ./tools/windows.ps1 -WithLLVM
+          cargo install --locked --path crates/cargo-orbis
+          cargo orbis doctor
+          cargo fmt --all -- --check
+          cargo clippy --workspace --locked --all-targets -- -D warnings
+          cargo test --workspace --locked
+          $env:RUSTDOCFLAGS = '-D warnings'
+          cargo doc --workspace --locked --no-deps
+          clang -target x86_64-scei-ps4 -std=c11 -nostdinc -Wall -Wextra -Werror -fsyntax-only -isystem "$env:PS4_HOMEBREW_SDK/target/include" tools/check-abi.c
+          git clone --filter=blob:none --no-checkout https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain.git target/upstream/openorbis-headers
+          git -C target/upstream/openorbis-headers checkout 0a1aaf9dd4a92695538bdeb09fb056d06dd11725 -- include/orbis
+          clang -target x86_64-scei-ps4 -std=c11 -nostdinc -Wall -Wextra -Werror -fsyntax-only -isystem target/upstream/openorbis-headers/include -isystem "$env:PS4_HOMEBREW_SDK/target/include" tools/check-devices.c
+          foreach ($bin in 'hello', 'smoke', 'controller', 'sound', 'display', 'playground', 'diagnostics') {
+            cargo run --locked -p $bin
+            cargo orbis clippy $bin
+            cargo orbis verify $bin
+            llvm-readelf -lWd "target/orbis/$bin.elf"
+          }
+          ./tools/check-device-imports.ps1
+          foreach ($bin in 'playground', 'diagnostics') {
+            cargo orbis elf $bin
+            cargo orbis shadps4 $bin --test
+          }
+          cargo orbis new target/generated/app-test
+          Set-Location target/generated/app-test
+          cargo run --locked
+          cargo orbis verify app-test

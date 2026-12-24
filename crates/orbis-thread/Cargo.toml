@@ -1,0 +1,12 @@
+[package]
+name = "orbis-thread"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Nonblocking synchronization for LostSDK"
+
+[dependencies]
+orbis-sys = { path = "../orbis-sys" }
+
+[lints]
+workspace = true

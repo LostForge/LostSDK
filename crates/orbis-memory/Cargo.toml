@@ -1,0 +1,11 @@
+[package]
+name = "orbis-memory"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[target.'cfg(target_os = "freebsd")'.dependencies]
+orbis-sys = { path = "../orbis-sys" }

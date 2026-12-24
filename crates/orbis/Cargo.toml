@@ -1,0 +1,18 @@
+[package]
+name = "orbis"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+orbis-memory = { path = "../orbis-memory" }
+orbis-fs = { path = "../orbis-fs" }
+orbis-rt = { path = "../orbis-rt" }
+orbis-audio = { path = "../orbis-audio" }
+orbis-gfx = { path = "../orbis-gfx" }
+orbis-pad = { path = "../orbis-pad" }
+orbis-thread = { path = "../orbis-thread" }
+orbis-net = { path = "../orbis-net" }

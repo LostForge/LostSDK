@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "examples/*", "tests"]
+
+[workspace.package]
+version = "0.1.0-alpha"
+edition = "2024"
+license = "MIT"
+
+[workspace.lints.rust]
+unexpected_cfgs = { level = "deny", check-cfg = ['cfg(orbis)', 'cfg(shadps4)'] }
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+incremental = false
+debug = false
