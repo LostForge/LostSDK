@@ -17,7 +17,7 @@
 
 Build native Rust homebrew applications for Orbis OS.
 
-[Getting started](#getting-started) · [API](#api-overview) · [Validation](#validation) · [License](#license)
+[Getting started](#getting-started) · [API](#api-overview) · [Validation](#validation) · [Contributing](CONTRIBUTING.md) · [License](#license)
 
 </div>
 
@@ -243,3 +243,12 @@ LostSDK is an independent project and is not affiliated with or endorsed by Sony
 <sub>Independent development tools.</sub>
 
 </div>
+
+
+## Community
+
+- [Contribution guidelines](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Changelog](CHANGELOG.md)
+- [Roadmap](ROADMAP.md)
